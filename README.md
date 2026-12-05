@@ -52,8 +52,8 @@ Then open the local URL shown in the terminal, usually [http://localhost:5173/](
 
 ## AI-assisted development
 
-Weatherly is developed as a learning project with Codex acting as a React mentor and code-review assistant.
+Weatherly is developed as a learning project with Codex and Claude Code acting as React mentors and code-review assistants.
 
 The developer writes and understands the code step by step. AI is used to explain concepts, review decisions, and suggest small, scoped changes.
 
-Project-specific AI instructions are documented in [AGENTS.md](./AGENTS.md).
+Project-specific AI instructions are documented in [AGENTS.md](./AGENTS.md) (shared source of truth) and [CLAUDE.md](./CLAUDE.md) (Claude Code specifics). Learning progress is tracked in [docs/LEARNING_LOG.md](./docs/LEARNING_LOG.md).
