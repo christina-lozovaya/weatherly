@@ -2,7 +2,7 @@ import {
   convertTemperature,
   getTemperatureUnitSymbol,
 } from "../../utils/temperature"
-import { getWeatherIcon } from "../../utils/weather"
+import { getWeatherIconByCode } from "../../utils/weather"
 import styles from "./DailyForecast.module.css"
 
 function DailyForecast({ forecast, temperatureUnit }) {
@@ -26,7 +26,7 @@ function DailyForecast({ forecast, temperatureUnit }) {
               role="img"
               aria-label={dailyWeather.condition}
             >
-              {getWeatherIcon(dailyWeather.condition)}
+              {getWeatherIconByCode(dailyWeather.weatherCode)}
             </span>
             <p className={styles["daily-forecast__temperature"]}>
               {convertTemperature(dailyWeather.high, temperatureUnit)} /{" "}

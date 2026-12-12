@@ -2,7 +2,7 @@ import {
   convertTemperature,
   getTemperatureUnitSymbol,
 } from "../../utils/temperature"
-import { getWeatherIcon } from "../../utils/weather"
+import { getWeatherIconByCode } from "../../utils/weather"
 import { convertWindSpeed, getWindSpeedUnitSymbol } from "../../utils/windSpeed"
 import styles from "./CurrentWeather.module.css"
 
@@ -16,7 +16,7 @@ function CurrentWeather({ weather, temperatureUnit, windSpeedUnit }) {
   return (
     <section className={styles["current-weather"]}>
       <span className={styles["current-weather__icon"]} aria-hidden="true">
-        {getWeatherIcon(weather.condition)}
+        {getWeatherIconByCode(weather.weatherCode, weather.isDay)}
       </span>
       <h1 className={styles["current-weather__location"]}>
         {weather.city}, {weather.country}
