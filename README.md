@@ -1,6 +1,6 @@
 # Weatherly
 
-A responsive weather dashboard built with React, JavaScript, and Vite. It currently uses mock weather data while API integration is in progress.
+A responsive weather dashboard built with React, JavaScript, and Vite. Current conditions and the 7-day forecast use live data from Open-Meteo; the hourly forecast still uses mock data while API integration is in progress.
 
 ## Live demo
 
@@ -8,12 +8,22 @@ A responsive weather dashboard built with React, JavaScript, and Vite. It curren
 
 ## Current features
 
-- Current weather card with temperature, condition, humidity, wind, and precipitation.
-- Hourly and 7-day forecasts generated from mock data.
+- City search with autocomplete powered by the Open-Meteo Geocoding API.
+- Live current weather card (temperature, condition, humidity, wind, precipitation) for the selected city, with a day/night-aware icon.
+- Live 7-day forecast from Open-Meteo, with loading and error states.
+- Hourly forecast (still mock data, planned next).
+- Temperature unit, wind speed unit, and theme preferences saved in `localStorage`.
 - Responsive dashboard layout with sidebar navigation.
 - Home, Favorites, and Settings routes powered by React Router.
 - Favorite city cards with client-side removal and an empty state.
 - Accessible weather icons and visible keyboard focus states.
+
+## Planned work
+
+- Live hourly forecast.
+- Retry action for failed requests.
+- Switching to a favorite city from the Favorites list.
+- Browser geolocation, requested only after an explicit user action.
 
 ## Getting started
 
@@ -44,8 +54,10 @@ Then open the local URL shown in the terminal, usually [http://localhost:5173/](
 
 - `src/components/` — reusable UI components, including `Sidebar`, `CurrentWeather`, `HourlyForecast`, `DailyForecast`, and `FavoriteCityList`.
 - `src/data/` — mock weather and favorite-city data.
+- `src/hooks/` — custom hooks: `useCitySearch`, `useWeather`, and `useLocalStorage`.
 - `src/pages/` — route-level page components: `Home`, `Favorites`, and `Settings`.
-- `src/utils/` — pure utility functions, including weather-condition icon mapping.
+- `src/services/` — HTTP requests to Open-Meteo (`geocoding.js`, `weather.js`).
+- `src/utils/` — pure functions: unit conversion, weather-code mapping, wind direction, and API response mappers.
 - `src/App.jsx` — application shell and route configuration.
 - `src/App.module.css` — styles for the root responsive layout.
 - `vercel.json` — Vercel configuration for React Router SPA routes.
