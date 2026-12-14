@@ -27,18 +27,23 @@
   mask: var(--icon-calendar) center / contain no-repeat;
 }
 
-/* Seven columns on wide screens; wraps onto more rows on narrow ones. */
+/* One row that scrolls horizontally when the days do not fit
+   (same behaviour as the hourly forecast). */
 .daily-forecast__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  display: flex;
   gap: 4px;
+  overflow-x: auto;
   margin: 18px 0 0;
-  padding: 0;
+  padding: 0 0 8px;
   list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
 }
 
+/* flex: 1 0 128px = grow to fill free space, never shrink below 128px. */
 .daily-forecast__item {
   display: grid;
+  flex: 1 0 128px;
   justify-items: center;
   align-content: center;
   gap: 10px;
