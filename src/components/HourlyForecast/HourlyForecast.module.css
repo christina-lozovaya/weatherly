@@ -1,54 +1,103 @@
 .hourly-forecast {
-  margin-top: 24px;
-  padding: 24px;
+  padding: 22px 24px 24px;
   border: 1px solid var(--border-color);
-  border-radius: 24px;
+  border-radius: 28px;
   color: var(--text-primary);
   background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
 }
 
 .hourly-forecast__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
   color: inherit;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
+  letter-spacing: normal;
+}
+
+.hourly-forecast__title::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-clock) center / contain no-repeat;
+  mask: var(--icon-clock) center / contain no-repeat;
 }
 
 .hourly-forecast__list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(120px, 1fr);
+  display: flex;
+  gap: 4px;
   overflow-x: auto;
-  margin: 24px 0 0;
-  padding: 0;
+  margin: 18px 0 0;
+  padding: 0 0 8px;
   list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
 }
 
 .hourly-forecast__item {
   display: grid;
+  flex: 0 0 112px;
   justify-items: center;
-  gap: 8px;
-  min-width: 120px;
-  padding: 0 16px;
-  border-left: 1px solid var(--border-color);
+  align-content: center;
+  gap: 10px;
+  padding: 14px 8px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+}
+
+.hourly-forecast__item + .hourly-forecast__item {
+  box-shadow: inset 1px 0 0 var(--divider-color);
+}
+
+/* The first item is the current hour ("Now"), highlighted like the mockup. */
+.hourly-forecast__item:first-child,
+.hourly-forecast__item:first-child + .hourly-forecast__item {
+  box-shadow: none;
 }
 
 .hourly-forecast__item:first-child {
-  border-left: 0;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.hourly-forecast__time,
-.hourly-forecast__precipitation {
+.hourly-forecast__time {
   margin: 0;
   color: var(--text-secondary);
 }
 
-.hourly-forecast__temperature {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+.hourly-forecast__item:first-child .hourly-forecast__time {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .hourly-forecast__icon {
-  font-size: 2rem;
+  font-size: 2.2rem;
   line-height: 1;
+}
+
+.hourly-forecast__temperature {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hourly-forecast__precipitation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.hourly-forecast__precipitation::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: var(--droplet-color);
+  -webkit-mask: var(--icon-droplet) center / contain no-repeat;
+  mask: var(--icon-droplet) center / contain no-repeat;
 }
