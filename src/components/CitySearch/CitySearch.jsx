@@ -30,7 +30,7 @@ function CitySearch({
         (isLoading ? (
           <p role="status">Searching cities...</p>
         ) : error ? (
-          <p role="status">{error}</p>
+          <p role="alert">{error}</p>
         ) : searchResults.length > 0 ? (
           <ul>
             {searchResults.map((city) => (
