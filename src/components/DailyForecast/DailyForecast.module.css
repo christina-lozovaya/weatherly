@@ -1,24 +1,38 @@
 .daily-forecast {
-  margin-top: 24px;
-  padding: 24px;
+  padding: 22px 24px 24px;
   border: 1px solid var(--border-color);
-  border-radius: 24px;
+  border-radius: 28px;
   color: var(--text-primary);
   background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
 }
 
 .daily-forecast__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
   color: inherit;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
+  letter-spacing: normal;
 }
 
+.daily-forecast__title::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-calendar) center / contain no-repeat;
+  mask: var(--icon-calendar) center / contain no-repeat;
+}
+
+/* Seven columns on wide screens; wraps onto more rows on narrow ones. */
 .daily-forecast__list {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(130px, 1fr);
-  overflow-x: auto;
-  margin: 24px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 4px;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -26,28 +40,63 @@
 .daily-forecast__item {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  min-width: 130px;
-  padding: 0 16px;
-  border-left: 1px solid var(--border-color);
+  align-content: center;
+  gap: 10px;
+  padding: 16px 8px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+}
+
+.daily-forecast__item + .daily-forecast__item {
+  box-shadow: inset 1px 0 0 var(--divider-color);
+}
+
+/* The first day is today, highlighted like the mockup. */
+.daily-forecast__item:first-child,
+.daily-forecast__item:first-child + .daily-forecast__item {
+  box-shadow: none;
 }
 
 .daily-forecast__item:first-child {
-  border-left: 0;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.daily-forecast__day,
-.daily-forecast__precipitation {
+.daily-forecast__day {
   color: var(--text-secondary);
+  text-align: center;
+}
+
+.daily-forecast__item:first-child .daily-forecast__day {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.daily-forecast__icon {
+  font-size: 2.6rem;
+  line-height: 1;
 }
 
 .daily-forecast__temperature {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.daily-forecast__icon {
-  font-size: 2rem;
-  line-height: 1;
+.daily-forecast__precipitation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.daily-forecast__precipitation::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: var(--droplet-color);
+  -webkit-mask: var(--icon-droplet) center / contain no-repeat;
+  mask: var(--icon-droplet) center / contain no-repeat;
 }

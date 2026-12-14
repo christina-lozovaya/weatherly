@@ -1,36 +1,60 @@
 .settings {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
   color: var(--text-primary);
 }
 
 .settings__title {
-  margin: 0 0 24px;
+  margin: 0;
   color: inherit;
 }
 
 .settings__fieldset {
   display: grid;
-  gap: 16px;
-  box-sizing: border-box;
+  gap: 14px;
+  min-width: 0;
   margin: 0;
-  padding: 24px;
+  padding: 22px 24px;
   border: 1px solid var(--border-color);
   border-radius: 24px;
   background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
 }
 
 .settings__legend {
   padding: 0 8px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .settings__option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
   color: var(--text-secondary);
   cursor: pointer;
 }
 
+.settings__option:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.settings__option:has(input:checked) {
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
 .settings__option input {
-  accent-color: #2563eb;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.settings__option input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }

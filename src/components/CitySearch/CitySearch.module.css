@@ -1,6 +1,6 @@
 .city-search {
   position: relative;
-  margin-bottom: 24px;
+  width: min(100%, 580px);
 }
 
 .city-search__label {
@@ -15,14 +15,34 @@
   border: 0;
 }
 
+/* Magnifier icon drawn over the left side of the input (height 56px). */
+.city-search::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  background-color: var(--text-primary);
+  -webkit-mask: var(--icon-search) center / contain no-repeat;
+  mask: var(--icon-search) center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .city-search__input {
+  box-sizing: border-box;
   width: 100%;
-  padding: 14px 16px;
+  height: 56px;
+  padding: 0 20px 0 56px;
   border: 1px solid var(--border-color);
   border-radius: 999px;
   background: var(--surface);
+  backdrop-filter: blur(16px);
   color: var(--text-primary);
   font: inherit;
+  font-size: 1.05rem;
 }
 
 .city-search__input::placeholder {
@@ -30,39 +50,45 @@
 }
 
 .city-search__input:focus-visible {
-  outline: 3px solid #60a5fa;
-  outline-offset: 3px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-.city-search__results,
-.city-search__empty-state {
+/* The dropdown markup has no classes, so it is styled through the
+   .city-search wrapper: the results list and the status messages. */
+.city-search > ul,
+.city-search > p {
+  box-sizing: border-box;
   position: absolute;
-  z-index: 1;
+  z-index: 10;
   top: calc(100% + 8px);
+  left: 0;
   width: 100%;
   margin: 0;
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: 20px;
+  background: var(--dropdown-surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
 }
 
-.city-search__results {
+.city-search > ul {
   padding: 8px;
   list-style: none;
 }
 
-.city-search__empty-state {
-  padding: 16px;
+.city-search > p {
+  padding: 16px 20px;
   color: var(--text-secondary);
 }
 
-.city-search__result-button {
-  display: grid;
+.city-search li button {
+  box-sizing: border-box;
+  display: block;
   width: 100%;
-  gap: 4px;
-  padding: 12px;
+  padding: 12px 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 12px;
   color: var(--text-primary);
   background: transparent;
   font: inherit;
@@ -70,19 +96,11 @@
   cursor: pointer;
 }
 
-.city-search__result-button:hover {
-  background: rgba(148, 163, 184, 0.12);
+.city-search li button:hover {
+  background: var(--surface-hover);
 }
 
-.city-search__result-button:focus-visible {
-  outline: 3px solid #60a5fa;
-  outline-offset: 2px;
-}
-
-.city-search__result-city {
-  font-weight: 700;
-}
-
-.city-search__result-details {
-  color: var(--text-secondary);
+.city-search li button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -2px;
 }
