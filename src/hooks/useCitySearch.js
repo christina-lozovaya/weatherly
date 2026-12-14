@@ -41,7 +41,7 @@ export function useCitySearch(searchQuery) {
     }
 
     loadSearchResults()
-    return () => controller.abort()
+    return () => controller.abort() // cleanup
   }, [searchQuery])
 
   return {

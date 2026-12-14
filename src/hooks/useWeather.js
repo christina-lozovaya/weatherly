@@ -43,7 +43,7 @@ export function useWeather(location) {
 
     loadWeather()
 
-    return () => controller.abort()
+    return () => controller.abort() // cleanup
   }, [location])
 
   return {
