@@ -51,31 +51,8 @@
   font-size: 0.9rem;
 }
 
-.favorite-city-list__remove-button {
-  padding: 8px 14px;
-  border: 1px solid var(--danger-border);
-  border-radius: 999px;
-  color: var(--danger-text);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-}
-
-.favorite-city-list__remove-button:hover {
-  background: var(--danger-hover);
-}
-
-.favorite-city-list__remove-button:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 @media (max-width: 520px) {
   .favorite-city-list__item {
     grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .favorite-city-list__remove-button {
-    grid-column: 1 / -1;
   }
 }

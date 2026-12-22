@@ -1,4 +1,6 @@
 import { getWeatherIcon } from "../../utils/weather"
+import Button from "../Button/Button"
+import Icon from "../Icon/Icon"
 import styles from "./FavoriteCityList.module.css"
 
 function FavoriteCityList({ cities, onRemove }) {
@@ -25,14 +27,13 @@ function FavoriteCityList({ cities, onRemove }) {
             {city.temperature}°C
           </p>
 
-          <button
-            type="button"
-            className={styles["favorite-city-list__remove-button"]}
+          <Button
+            variant="danger"
             aria-label={`Remove ${city.city} from favorites`}
             onClick={() => onRemove(city.id)}
           >
-            Remove
-          </button>
+            <Icon name="trash" size="24px" />
+          </Button>
         </li>
       ))}
     </ul>
