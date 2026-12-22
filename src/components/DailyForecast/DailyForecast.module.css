@@ -1,11 +1,5 @@
 .daily-forecast {
   padding: 22px 24px 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 28px;
-  color: var(--text-primary);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
 }
 
 .daily-forecast__title {
@@ -16,15 +10,6 @@
   color: inherit;
   font-size: 1.3rem;
   letter-spacing: normal;
-}
-
-.daily-forecast__title::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  background-color: currentColor;
-  -webkit-mask: var(--icon-calendar) center / contain no-repeat;
-  mask: var(--icon-calendar) center / contain no-repeat;
 }
 
 /* One row that scrolls horizontally when the days do not fit
@@ -97,11 +82,6 @@
   color: var(--text-secondary);
 }
 
-.daily-forecast__precipitation::before {
-  content: "";
-  width: 16px;
-  height: 16px;
-  background-color: var(--droplet-color);
-  -webkit-mask: var(--icon-droplet) center / contain no-repeat;
-  mask: var(--icon-droplet) center / contain no-repeat;
+.daily-forecast__precipitation-icon {
+  color: var(--droplet-color);
 }

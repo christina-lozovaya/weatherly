@@ -13,12 +13,6 @@
   align-items: center;
   gap: 18px;
   padding: 16px 20px;
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  color: var(--text-primary);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
 }
 
 .favorite-city-list__icon {
