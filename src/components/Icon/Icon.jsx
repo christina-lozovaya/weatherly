@@ -1,11 +1,19 @@
 import styles from "./Icon.module.css"
 
 function Icon({ name, size, className }) {
-  const classNames = [styles["icon"], className].filter(Boolean).join(" ")
+  const modifier = styles[`icon--${name}`]
+
+  if (import.meta.env.DEV && !modifier) {
+    console.warn(`<Icon>: unknown icon name "${name}"`)
+  }
+
+  const classNames = [styles.icon, styles[`icon--${name}`], className]
+    .filter(Boolean)
+    .join(" ")
 
   return (
     <span
-      style={{ "--icon": `var(--icon-${name})`, "--icon-size": size }}
+      style={{ "--icon-size": size }}
       aria-hidden="true"
       className={classNames}
     />
