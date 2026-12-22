@@ -1,0 +1,15 @@
+.card {
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.card--radius-md {
+  border-radius: 20px;
+}
+
+.card--radius-lg {
+  border-radius: 28px;
+}

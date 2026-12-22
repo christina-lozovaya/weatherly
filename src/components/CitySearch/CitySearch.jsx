@@ -1,3 +1,4 @@
+import Icon from "../Icon/Icon"
 import styles from "./CitySearch.module.css"
 
 function CitySearch({
@@ -15,6 +16,7 @@ function CitySearch({
         Search for a city
       </label>
 
+      <Icon name="search" size="22px" className={styles["city-search__icon"]} />
       <input
         className={styles["city-search__input"]}
         id="city-search"

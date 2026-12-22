@@ -1,9 +1,11 @@
 import { NavLink } from "react-router"
 import styles from "./Sidebar.module.css"
+import Card from "../Card/Card"
+import Icon from "../Icon/Icon"
 
 function Sidebar() {
   return (
-    <aside className={styles.sidebar}>
+    <Card as="aside" className={styles.sidebar}>
       <p className={styles["sidebar__brand"]}>Weatherly</p>
 
       <nav aria-label="Main navigation">
@@ -16,6 +18,7 @@ function Sidebar() {
                 `${styles["sidebar__link"]} ${isActive ? styles["sidebar__link--active"] : ""}`
               }
             >
+              <Icon name="home" size="22px" />
               Home
             </NavLink>
           </li>
@@ -26,6 +29,7 @@ function Sidebar() {
                 `${styles["sidebar__link"]} ${isActive ? styles["sidebar__link--active"] : ""}`
               }
             >
+              <Icon name="heart" size="22px" />
               Favorites
             </NavLink>
           </li>
@@ -36,12 +40,13 @@ function Sidebar() {
                 `${styles["sidebar__link"]} ${isActive ? styles["sidebar__link--active"] : ""}`
               }
             >
+              <Icon name="settings" size="22px" />
               Settings
             </NavLink>
           </li>
         </ul>
       </nav>
-    </aside>
+    </Card>
   )
 }
 
